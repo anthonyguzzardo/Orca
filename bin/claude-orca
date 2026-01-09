@@ -1,0 +1,38 @@
+#!/bin/bash
+# Claude Orca - Claude Code with bi-directional iMessage integration
+#
+# Usage:
+#   claude-orca [claude args...]
+#
+# This script launches Claude Code wrapped with Orca's iMessage integration.
+# - Outgoing: STATUS= lines in Claude's output trigger iMessage notifications
+# - Incoming: iMessage replies are injected as Claude prompts
+#
+# Setup:
+#   1. Add this to your PATH or create an alias:
+#      alias claude-orca='/path/to/Orca/bin/claude-orca'
+#
+#   2. Configure config.toml with your iMessage recipient
+#
+#   3. Grant Full Disk Access to Terminal for iMessage reading
+
+set -e
+
+# Find the Orca directory (parent of bin/)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ORCA_DIR="$(dirname "$SCRIPT_DIR")"
+
+# Check if orca is installed
+if ! command -v orca &> /dev/null; then
+    # Try to run via python module
+    if [[ -f "$ORCA_DIR/orca/launcher.py" ]]; then
+        cd "$ORCA_DIR"
+        exec python -m orca.launcher "$@"
+    else
+        echo "Error: orca not found. Install with: pip install -e $ORCA_DIR" >&2
+        exit 1
+    fi
+fi
+
+# Run via orca CLI
+exec orca run "$@"

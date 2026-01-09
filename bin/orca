@@ -1,0 +1,6 @@
+#!/bin/bash
+# Orca - Claude Code wrapper with iMessage notifications
+# Global launcher script
+
+ORCA_HOME="/Users/anthonyguzzardo/Developer/Personal/GitHub/Orca"
+exec "$ORCA_HOME/.venv/bin/python" -m orca.launcher "$@"

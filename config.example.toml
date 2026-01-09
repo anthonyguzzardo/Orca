@@ -1,0 +1,29 @@
+# Orca Configuration
+
+[anthropic]
+api_key = "sk-ant-..."
+model = "claude-sonnet-4-20250514"
+
+[database]
+path = "orca.db"
+
+[gmail]
+smtp_server = "smtp.gmail.com"
+smtp_port = 587
+sender_email = "your-email@gmail.com"
+# Use an App Password, not your main password
+# https://support.google.com/accounts/answer/185833
+app_password = "xxxx xxxx xxxx xxxx"
+recipient_email = "your-email@gmail.com"
+
+[imessage]
+# Phone number or email to send iMessages to
+recipient = "+1234567890"
+# Set to false to disable iMessage notifications
+enabled = true
+
+[worker]
+# How often to poll for jobs (seconds)
+poll_interval = 5
+# Maximum concurrent jobs
+max_concurrent = 1
